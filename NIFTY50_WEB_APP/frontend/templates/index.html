@@ -1,0 +1,29 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="page-heading">
+  <div><div class="eyebrow"><span class="live-dot"></span> INDIA · NSE</div><h1>Market overview</h1><p>Your NIFTY 50 market pulse, all in one place.</p></div>
+  <div class="heading-actions"><span class="updated-label" id="updatedAt">Updated —</span><button class="button button-outline" id="refreshButton"><i class="fa-solid fa-rotate"></i> Refresh</button></div>
+</div>
+<div class="notice-strip"><i class="fa-solid fa-circle-info"></i><span>Prices are the latest available historical close from Yahoo Finance and may be delayed. This dashboard is for educational analysis, not investment advice.</span><button class="notice-dismiss" aria-label="Dismiss">×</button></div>
+<section class="index-card panel">
+  <div class="index-title"><span class="index-icon"><i class="fa-solid fa-chart-line"></i></span><div><h2>NIFTY 50</h2><span>^NSEI <span class="bullet">·</span> National Stock Exchange of India</span></div><span class="pill" id="dataSource">Historical</span></div>
+  <div class="index-quote"><strong id="indexValue">—</strong><span id="indexChange" class="change-value">Loading market data…</span></div>
+  <div class="quote-foot"><span>Latest trading session: <strong id="indexDate">—</strong></span><span class="quote-foot-label">Market data is not real-time</span></div>
+</section>
+<section class="metric-grid">
+  <article class="metric-card"><div class="metric-label">Previous close <i class="fa-solid fa-arrow-right-arrow-left"></i></div><div class="metric-value" id="previousClose">—</div><div class="metric-caption">Prior available session</div></article>
+  <article class="metric-card"><div class="metric-label">Day high <i class="fa-solid fa-arrow-up"></i></div><div class="metric-value" id="dayHigh">—</div><div class="metric-caption">Session high</div></article>
+  <article class="metric-card"><div class="metric-label">Day low <i class="fa-solid fa-arrow-down"></i></div><div class="metric-value" id="dayLow">—</div><div class="metric-caption">Session low</div></article>
+  <article class="metric-card"><div class="metric-label">Annualized volatility <i class="fa-solid fa-wave-square"></i></div><div class="metric-value" id="overviewVolatility">—</div><div class="metric-caption">Based on daily returns</div></article>
+</section>
+<section class="panel chart-panel">
+  <div class="panel-heading"><div><h2>Index performance</h2><p>Historical daily closing levels</p></div><div class="range-tabs" data-chart-range><button class="selected" data-days="90">3M</button><button data-days="180">6M</button><button data-days="365">1Y</button><button data-days="0">All</button></div></div>
+  <div class="chart-wrap chart-large"><canvas id="priceChart" aria-label="NIFTY 50 historical closing price chart"></canvas></div>
+  <div class="chart-legend"><span><i class="legend-line"></i> NIFTY 50 close</span><span id="chartPeriod">—</span></div>
+</section>
+<section class="lower-grid">
+  <article class="panel compact-panel"><div class="panel-heading"><div><h2>Returns snapshot</h2><p>Across selected history</p></div><a class="text-link" href="/returns">Details <i class="fa-solid fa-arrow-right"></i></a></div><div class="mini-stats"><div><span>Total return</span><strong id="totalReturn">—</strong></div><div><span>Positive days</span><strong id="positiveDays">—</strong></div><div><span>Negative days</span><strong id="negativeDays">—</strong></div></div></article>
+  <article class="panel compact-panel"><div class="panel-heading"><div><h2>Start exploring</h2><p>Explore the data behind the index</p></div></div><div class="quick-links"><a href="/market-data"><i class="fa-solid fa-table-list"></i>Market data</a><a href="/volatility"><i class="fa-solid fa-wave-square"></i>Volatility &amp; risk</a><a href="/eda"><i class="fa-solid fa-chart-pie"></i>Explore patterns</a></div></article>
+</section>
+<section class="panel upload-panel"><div class="upload-copy"><span class="upload-icon"><i class="fa-solid fa-cloud-arrow-up"></i></span><div><h2>Data source fallback</h2><p>If Yahoo Finance is unavailable, upload your historical OHLCV data as a CSV.</p></div></div><label class="button button-outline upload-button">Upload CSV<input type="file" id="csvUpload" accept=".csv,text/csv" hidden></label></section>
+{% endblock %}
